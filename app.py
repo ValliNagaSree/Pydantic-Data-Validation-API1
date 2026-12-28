@@ -62,3 +62,15 @@ def get_students():
         "total_students": len(students),
         "students": students
     }
+    # Add field_validator to the pydantic import:
+from pydantic import field_validator
+# Inside the StudentInput class, replace the validate_name
+# method with this validator:
+    @field_validator("name")
+    @classmethod
+    def check_name(cls, value):
+        if not fullmatch(r"[A-Za-z ]+", value):
+            raise ValueError(
+                "Name must contain only letters and spaces"
+            )
+        return value
